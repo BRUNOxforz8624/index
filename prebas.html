@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso a la Cámara</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        video {
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            background-color: #000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Cámara en tu Navegador</h2>
+    <video id="webcam" autoplay playsinline></video>
+    <button id="btnEncender">Encender Cámara</button>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const boton = document.getElementById('btnEncender');
+
+        boton.addEventListener('click', async () => {
+            // Configuración: pedir video y priorizar la cámara trasera ('environment')
+            const constraints = {
+                video: {
+                    facingMode: 'environment' // Usa 'user' para la cámara frontal
+                },
+                audio: false // Cambia a true si también quieres el micrófono
+            };
+
+            try {
+                // Solicitar acceso al hardware
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                // Asignar el flujo de la cámara al elemento de video
+                video.srcObject = stream;
+                boton.innerText = "Cámara Activa";
+                boton.disabled = true;
+            } catch (error) {
+                console.error("Error al acceder a la cámara: ", error);
+                alert("No se pudo acceder a la cámara. Asegúrate de dar los permisos correspondientes.");
+            }
+        });
+    </script>
+</body>
+</html>
